@@ -5,14 +5,15 @@
     <div class="search-form">
       <div class="input-group">
         <label for="searchInput">搜索关键词：</label>
-        <input 
+        <textarea 
           id="searchInput"
-          type="text" 
+          class="search-textarea"
           v-model="searchQuery" 
           placeholder="请输入搜索关键词..."
-          @keyup.enter="handleSearch"
+          @keyup.ctrl.enter="handleSearch"
           :disabled="loading"
-        />
+        ></textarea>
+        <div class="hint">按 Ctrl + Enter 进行搜索</div>
       </div>
       
       <button 

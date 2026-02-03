@@ -16,10 +16,15 @@ sudo mkdir -p $DEPLOY_DIR
 cd $DEPLOY_DIR
 
 # 检查Node.js是否安装
-if ! command -v node &> /dev/null; then
-    echo "Node.js 未安装，正在安装..."
-    curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
-    sudo apt-get install -y nodejs
+if ! command -v node &> /dev/null || [[ "$(node -v)" != v16* ]]; then
+    echo "Node.js 未安装或版本不匹配，正在安装 Node.js 16.x..."
+    # 卸载旧版本
+    sudo yum remove -y nodejs npm
+    # 清理旧的源配置
+    sudo rm -f /etc/yum.repos.d/nodesource-*.repo
+    # 安装 Node.js 16.x (兼容 CentOS 7)
+    curl -fsSL https://rpm.nodesource.com/setup_16.x | sudo -E bash -
+    sudo yum install -y nodejs
 fi
 
 # 检查npm是否可用
