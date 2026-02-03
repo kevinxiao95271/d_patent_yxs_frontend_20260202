@@ -1,0 +1,19 @@
+{
+  "name": "patent-search-frontend",
+  "version": "1.0.0",
+  "description": "Patent search frontend",
+  "scripts": {
+    "dev": "vite --port 5056 --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --port 5056 --host 0.0.0.0",
+    "start": "npm run dev"
+  },
+  "dependencies": {
+    "vue": "^3.3.4",
+    "axios": "^1.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.3.4",
+    "vite": "^4.4.9"
+  }
+}
